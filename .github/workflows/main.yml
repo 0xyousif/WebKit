@@ -23,11 +23,4 @@ jobs:
 
       - name: Verify checked-out tag and environment
         run: |
-          ./Tools/Scripts/build-webkit --release --ios-device
-
-
-      - name: Upload file as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: WebKit
-          path: WebKitBuild/Release*
+          ls
