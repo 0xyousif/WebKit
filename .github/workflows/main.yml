@@ -1,0 +1,33 @@
+name: Checkout WebKit Tag
+
+on:
+  push:
+    tags:
+      - "WebKit-7625.2.8.18.3"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "WebKit tag to checkout"
+        required: true
+        default: "WebKit-7625.2.8.18.3"
+
+jobs:
+  checkout-webkit:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout specific WebKit tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || 'refs/tags/WebKit-7625.2.8.18.3' }}
+          fetch-depth: 1
+
+      - name: Verify checked-out tag and environment
+        run: |
+          ./Tools/Scripts/build-webkit --release --ios-device
+
+
+      - name: Upload file as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WebKit
+          path: WebKitBuild/Release*
